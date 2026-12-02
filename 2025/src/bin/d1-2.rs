@@ -28,7 +28,7 @@ fn nb_zeros_a(last: i32, elt: i32) -> i32 {
 }
 
 fn nb_zeros(last: i32, elt: i32) -> i32 {
-    nb_zeros_c(last, elt)
+    nb_zeros_2026(last, elt)
 }
 
 fn nb_zeros_c(last: i32, elt: i32) -> i32 {
@@ -46,6 +46,17 @@ fn nb_zeros_c(last: i32, elt: i32) -> i32 {
             i32::abs((last + elt - 1).div_euclid(100))
         }
     }
+}
+
+fn nb_zeros_2026(last: i32, mut elt: i32) -> i32 {
+    if elt <= 0 {
+        elt -= 1
+    }
+    let mut result = i32::abs((last + elt).div_euclid(100));
+    if last == 0 && elt <= 0 {
+        result -= 1;
+    }
+    result
 }
 
 fn zero_count(reader: impl BufRead) -> i32 {
@@ -148,6 +159,7 @@ mod test {
     #[test_case(0, 0, 0)] //
     fn test_nb_zeros(last: i32, elt: i32, expected_nb_zeros: i32) {
         assert_eq!(nb_zeros(last, elt), expected_nb_zeros);
+        assert_eq!(nb_zeros_c(last, elt), nb_zeros_2026(last, elt));
     }
 
     #[test_case(0, 1, 0)]
